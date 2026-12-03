@@ -12,11 +12,6 @@ const previous = byId('previous');
 const next = byId('next');
 const dialog = byId('wizard');
 const copyStatus = byId('copy-status');
-const allocationWizard = byId('allocation-wizard');
-const allocationResult = byId('allocation-result');
-const claimEnvelope = byId('claim-envelope');
-const envelopeStatus = byId('envelope-status');
-const poolStatus = byId('pool-status');
 const number = new Intl.NumberFormat('en-US');
 const score = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 4 });
@@ -30,8 +25,7 @@ let collection;
 let selectedWizard;
 let traitsByCategory;
 let page = 0;
-let officialClaim = null;
-let activeClaim = null;
+let allocationPlan = null;
 let allocations = new Map();
 
 function append(parent, tag, text, className) {
@@ -45,27 +39,27 @@ function append(parent, tag, text, className) {
 function amountFor(wizard) {
   const amount = allocations.get(wizard.id);
   if (amount === undefined) return null;
-  return formatUnits(amount, activeClaim.decimals) + ' ' + (activeClaim.symbol || '$WIZ');
+  return formatUnits(amount, allocationPlan.decimals) + ' ' + (allocationPlan.symbol || '$WIZ');
 }
 
-function renderAllocation() {
-  allocationWizard.textContent = selectedWizard
-    ? selectedWizard.name + ' · Rarity rank #' + number.format(selectedWizard.rank)
-    : 'Select a wizard in the gallery to see its estimate.';
-  claimEnvelope.hidden = !selectedWizard;
-  poolStatus.textContent = activeClaim && !officialClaim && !selectedWizard
-    ? 'The full 21,000,000 $WIZ is allocated by rank across all 4,888 wizards.' : '';
-  if (!selectedWizard) return;
+function currentView() {
+  const view = location.hash.slice(1);
+  if (view === 'allocation' || view === 'holder') return 'my-wizards';
+  return ['gallery', 'my-wizards', 'tokenomics'].includes(view) ? view : 'gallery';
+}
 
-  byId('envelope-wizard').textContent = selectedWizard.name;
-  envelopeStatus.textContent = officialClaim ? 'Snapshot allocation' : activeClaim ? 'Rank-based allocation · Claims open later' : 'Claims pending';
-  if (!activeClaim) {
-    allocationResult.textContent = 'Pending official allocation';
-    return;
+function renderView() {
+  const view = currentView();
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== view;
+  for (const link of document.querySelectorAll('[data-view]')) {
+    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
-  const amount = amountFor(selectedWizard);
-  allocationResult.textContent = amount ?? 'Ineligible in this snapshot';
+  if (dialog.open) dialog.close();
+  document.title = (view === 'my-wizards' ? 'My Wizards' : view === 'tokenomics' ? '$WIZ Tokenomics' : 'Wizard Gallery') + ' · SecretWiz';
 }
+window.addEventListener('hashchange', renderView);
+renderView();
 
 function wizardURL(wizard) {
   const url = new URL(location.pathname, location.origin);
@@ -73,9 +67,11 @@ function wizardURL(wizard) {
   return url;
 }
 
-function showWizard(wizard) {
+function showWizard(wizard, owned = false) {
   selectedWizard = wizard;
-  claimEnvelope.open = false;
+  const allocation = byId('wizard-allocation');
+  allocation.hidden = !owned;
+  allocation.textContent = owned ? '$WIZ allocation · ' + amountFor(wizard) : '';
   copyStatus.textContent = '';
 
   const portrait = byId('wizard-image');
@@ -103,7 +99,6 @@ function showWizard(wizard) {
     append(details, 'span', '+' + score.format(COLLECTION_SIZE / item.count) + ' pts', 'trait-points');
   }
 
-  renderAllocation();
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -148,7 +143,6 @@ function renderGallery() {
     const inscription = append(card, 'span', undefined, 'card-inscription');
     append(inscription, 'strong', wizard.name);
     append(inscription, 'span', score.format(wizard.score) + ' rarity pts', 'card-score');
-    if (activeClaim) append(inscription, 'span', amountFor(wizard) ?? 'Outside snapshot', 'card-score');
     const featured = wizard.traits.find(item => item.category === category.value && item.value === trait.value) || wizard.traits[0];
     const rarity = append(inscription, 'span', undefined, 'card-rarity');
     rarity.dataset.category = featured.category;
@@ -188,23 +182,9 @@ async function initialize() {
   }
   for (const label of [...traitsByCategory.keys()].sort()) category.add(new Option(label, label));
   search.disabled = category.disabled = false;
-  if (!release.claim) {
-    activeClaim = { snapshot: 'Rank allocation plan', pool: '21000000', decimals: 0, symbol: '$WIZ', eligibleIds: collection.map(w => w.id) };
-    allocations = allocateClaims(collection, activeClaim);
-  }
-  if (release.claim) {
-    try {
-      if (!collection.every(wizard => wizard.contractId)) throw new Error('The collection contract mapping is incomplete.');
-      allocations = allocateClaims(collection, release.claim);
-      officialClaim = activeClaim = release.claim;
-      byId('claim-status').textContent = 'Claims open later · Allocation snapshot ' + officialClaim.snapshot;
-    } catch (error) {
-      console.error(error);
-      byId('claim-status').textContent = 'Official allocations are temporarily unavailable.';
-    }
-  }
+  allocationPlan = { snapshot: 'Holder rank allocation', pool: '16800000', decimals: 0, symbol: '$WIZ', eligibleIds: collection.map(wizard => wizard.id) };
+  allocations = allocateClaims(collection, allocationPlan);
   renderGallery();
-  renderAllocation();
 
   const sharedId = new URLSearchParams(location.search).get('wizard');
   if (sharedId && /^\d+$/.test(sharedId)) {
@@ -230,10 +210,6 @@ async function initialize() {
   });
   previous.addEventListener('click', () => changePage(-1));
   next.addEventListener('click', () => changePage(1));
-  byId('wizard-allocation-link').addEventListener('click', () => {
-    claimEnvelope.open = true;
-    dialog.close();
-  });
   byId('copy-wizard-link').addEventListener('click', async () => {
     const link = wizardURL(selectedWizard).href;
     try {
@@ -259,15 +235,13 @@ const archiveReady = initialize().catch(error => {
   searchStatus.textContent = 'The collection could not be loaded. Reload the page to try again.';
 });
 
-const connectMasked = byId('masked-connect');
-const maskedStatus = byId('masked-status');
 const headerWallet = byId('masked-header');
 const headerStatus = byId('header-wallet-status');
 let version = 0;
 let subscribedWallet;
 function status(message) {
   headerStatus.hidden = !message;
-  headerStatus.textContent = maskedStatus.textContent = message;
+  headerStatus.textContent = message;
 }
 let holderAddress = '';
 let scan = 0;
@@ -276,7 +250,8 @@ async function loadHoldings(address) {
   const info = byId('holder-info');
   const list = byId('holder-list');
   list.replaceChildren();
-  byId('holder-claim').textContent = address ? 'Calculating your allocation…' : 'Connect your wallet to see your allocation.';
+  if (dialog.open) dialog.close();
+  byId('holder-allocation').textContent = address ? 'Calculating your allocation…' : 'Connect your wallet to see your allocation.';
   if (!address) {
     info.textContent = 'Connect to see your wizards, rarity scores and ranks.';
     return;
@@ -287,7 +262,7 @@ async function loadHoldings(address) {
     if ((await wallet.getChain()).enum !== 'BITCOIN_MAINNET') {
       if (request === scan) {
         info.textContent = 'Switch MASKED to Bitcoin Mainnet, then refresh your NFTs.';
-        byId('holder-claim').textContent = 'Allocation available on Mainnet.';
+        byId('holder-allocation').textContent = 'Allocation available on Mainnet.';
       }
       return;
     }
@@ -298,7 +273,7 @@ async function loadHoldings(address) {
     const chain = await wallet.getChain();
     if (request !== scan) return;
     if (accounts?.[0] !== address || chain.enum !== 'BITCOIN_MAINNET') {
-      byId('holder-claim').textContent = 'Refresh your wallet to see its allocation.';
+      byId('holder-allocation').textContent = 'Refresh your wallet to see its allocation.';
       info.textContent = 'Your wallet account or network changed. Reconnect or refresh your NFTs.';
       return;
     }
@@ -306,7 +281,7 @@ async function loadHoldings(address) {
     const mapped = collection.filter(w => w.contractId);
     if (!mapped.length) {
       info.textContent = 'The verified SecretWiz collection is temporarily unavailable.';
-      byId('holder-claim').textContent = 'Allocation unavailable. Please try again.';
+      byId('holder-allocation').textContent = 'Allocation unavailable. Please try again.';
       return;
     }
     const ids = new Set(assets.filter(a => a?.nft === true).map(a => a.assetId));
@@ -328,16 +303,16 @@ async function loadHoldings(address) {
       append(details, 'strong', w.name);
       append(details, 'span', score.format(w.score) + ' rarity pts', 'card-score');
       append(details, 'span', amountFor(w), 'card-allocation');
-      button.onclick = () => showWizard(w);
+      button.onclick = () => showWizard(w, true);
     }
-    if (activeClaim) {
+    if (allocationPlan) {
       const total = owned.reduce((sum,w) => sum + (allocations.get(w.id) ?? 0n), 0n);
-      byId('holder-claim').textContent = formatUnits(total, activeClaim.decimals) + ' $WIZ';
+      byId('holder-allocation').textContent = formatUnits(total, allocationPlan.decimals) + ' $WIZ';
     }
   } catch {
     if (request === scan) {
       info.textContent = 'RGB holdings unavailable. Select Refresh my NFTs to try again in MASKED.';
-      byId('holder-claim').textContent = 'Allocation unavailable. Please try again.';
+      byId('holder-allocation').textContent = 'Allocation unavailable. Please try again.';
     }
   }
 }
@@ -349,7 +324,7 @@ function showAccounts(accounts) {
     void loadHoldings(holderAddress);
   }
   const label = address ? 'Connected · ' + address.slice(0, 8) + '…' + address.slice(-6) : 'Connect MASKED wallet';
-  headerWallet.textContent = connectMasked.textContent = label;
+  headerWallet.textContent = label;
   status(address ? label : '');
 }
 function chainChanged() {
@@ -374,7 +349,7 @@ async function syncWallet(prompt) {
   }
   const attempt = ++version;
   if (prompt) {
-    headerWallet.disabled = connectMasked.disabled = byId('holder-connect').disabled = true;
+    headerWallet.disabled = byId('holder-connect').disabled = true;
     status('Waiting for MASKED approval…');
   }
   try {
@@ -383,14 +358,15 @@ async function syncWallet(prompt) {
   } catch {
     if (prompt && attempt === version) status('Connection was not completed. You can try again.');
   } finally {
-    if (prompt) headerWallet.disabled = connectMasked.disabled = byId('holder-connect').disabled = false;
+    if (prompt) headerWallet.disabled = byId('holder-connect').disabled = false;
   }
 }
-for (const button of [headerWallet, connectMasked]) {
-  button.addEventListener('click', () => syncWallet(true));
-}
+headerWallet.addEventListener('click', () => {
+  location.hash = 'my-wizards';
+  void syncWallet(true);
+});
 function restoreWallet() {
-  if (!connectMasked.disabled) void syncWallet(false);
+  if (!headerWallet.disabled) void syncWallet(false);
 }
 byId('holder-connect').onclick = () => holderAddress ? loadHoldings(holderAddress) : syncWallet(true);
 window.addEventListener('focus', restoreWallet);
