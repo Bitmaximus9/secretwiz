@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111811">
+  <meta name="description" content="Look up a SecretWiz wizard, inspect its exact trait rarities, and preview its $WIZ allocation.">
+  <title>SecretWiz Explorer</title>
+  <link rel="stylesheet" href="./explorer.css">
+  <script type="module" src="./explorer.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SecretWiz home">
+        <span class="brand-mark"><img src="./art/logo.jpg" alt=""></span>
+        SecretWiz
+      </a>
+      <nav aria-label="Main">
+        <a href="https://maskedwallet.com/rgb/launchpad/secretwiz" target="_blank" rel="noopener">Collection on MASKED</a>
+        <a href="./" aria-current="page">Explorer</a>
+        <button id="masked-header" type="button">Connect MASKED wallet</button>
+      </nav>
+    </div>
+    <p class="wrap" id="header-wallet-status" role="status" hidden></p>
+  </header>
+
+  <main class="wrap">
+    <section class="gallery-section" id="holder" aria-labelledby="holder-title">
+      <h2 id="holder-title">My SecretWiz</h2>
+      <button id="holder-connect" type="button">Connect MASKED wallet</button>
+      <p id="holder-info" role="status">Connect to see your wizards, rarity scores and ranks.</p>
+      <ul class="wizard-gallery" id="holder-list"></ul>
+      <h3>My $WIZ allocation</h3>
+      <p id="holder-claim" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
+      <p>Claims open later. Your allocation is based on the SecretWiz NFTs currently in your wallet.</p>
+    </section>
+    <section class="gallery-section" id="archive" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <div class="gallery-title">
+          <div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h1 id="gallery-title">Wizard <em>gallery</em></h1>
+          <a href="#allocation">$WIZ allocation ↓</a>
+        </div>
+      </div>
+      <form class="gallery-filters" id="lookup-form" role="search">
+        <label for="search">Find a wizard
+          <input id="search" type="search" placeholder="Wizard #, name or contract ID" autocomplete="off" spellcheck="false" maxlength="160" disabled>
+        </label>
+        <label for="category">Trait category
+          <select id="category" disabled><option value="">All categories</option></select>
+        </label>
+        <label for="trait">Trait value
+          <select id="trait" disabled><option value="">All values</option></select>
+        </label>
+      </form>
+      <p class="search-status" id="search-status" role="status">Reading the archive…</p>
+      <ul class="wizard-gallery" id="gallery" aria-label="Wizards ranked by rarity" hidden></ul>
+      <nav class="pagination" id="pagination" aria-label="Gallery pages" hidden>
+        <button id="previous" type="button">← Previous</button>
+        <span id="page-number"></span>
+        <button id="next" type="button">Next →</button>
+      </nav>
+    </section>
+
+    <section class="allocation" id="allocation" aria-labelledby="allocation-title">
+      <div class="allocation-content">
+        <h2 id="allocation-title">$WIZ allocation</h2>
+        <p><strong>Total supply · 21,000,000 $WIZ</strong></p>
+        <p>Connect MASKED to see your SecretWiz NFTs, rarity ranks, and combined $WIZ allocation.</p>
+        <button id="masked-connect" type="button">Connect MASKED wallet</button>
+        <p id="masked-status" role="status"></p>
+        <p id="claim-status">Claims open later. Claim timing will be announced.</p>
+        <p id="allocation-wizard">Select a wizard in the gallery to see its estimate.</p>
+        <p id="pool-status" role="status"></p>
+        <details id="claim-envelope" class="claim-envelope" hidden>
+          <summary>
+            <span class="mini-envelope" aria-hidden="true"></span>
+            <span><strong>Open allocation envelope</strong><small id="envelope-status">Claims pending</small></span>
+          </summary>
+          <div class="claim-letter">
+            <dl>
+              <div><dt>Wizard</dt><dd id="envelope-wizard"></dd></div>
+              <div><dt>$WIZ amount</dt><dd id="allocation-result" role="status"></dd></div>
+              <div><dt>Claim status</dt><dd>Opens later</dd></div>
+            </dl>
+            <p>This envelope shows the allocation for this wizard. Claiming will become available later.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How rarity and allocations are calculated</summary>
+          <p>Each trait scores 4,888 divided by the number of wizards with that trait. The Explorer adds the ten trait scores and rounds the total to six decimal places. Equal scores share a rank.</p>
+          <p>Each eligible wizard’s allocation weight is twice the collection size minus its rank plus one. The pool is divided in proportion to those weights. Leftover token units go to the largest fractional remainders, with lower wizard numbers breaking ties.</p>
+        </details>
+      </div>
+      <figure class="cauldron-art">
+        <div class="cooking-scene">
+          <span class="cooking-light" aria-hidden="true"></span>
+          <img class="cooking-wizard" src="./art/cauldron-wizard.png" alt="Pixel-art wizard stirring an amber potion in a cauldron" width="1254" height="1254">
+          <img class="cooking-ladle" src="./art/cauldron-wizard.png" alt="" aria-hidden="true" width="1254" height="1254">
+          <span class="cooking-fire" aria-hidden="true"></span>
+          <span class="potion-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button class="cooking-motion" id="cooking-motion" type="button" hidden>Pause animation</button>
+      </figure>
+    </section>
+  </main>
+  <footer class="wrap">SecretWiz · Bitcoin RGB</footer>
+  <dialog id="wizard" aria-labelledby="wizard-name">
+    <form method="dialog" class="dialog-actions"><button type="submit" autofocus>Close ×</button></form>
+    <div class="wizard-profile">
+      <div class="wizard-portrait">
+        <div class="portrait-frame"><img id="wizard-image" alt="" width="1024" height="1024"></div>
+        <div class="wizard-heading">
+          <div class="portrait-insignia">
+            <p class="rank-seal" id="wizard-rank"></p>
+            <div class="score-charm"><strong id="wizard-score"></strong><span>Rarity points</span></div>
+          </div>
+          <h2 id="wizard-name" tabindex="-1"></h2>
+          <p id="wizard-contract" class="contract"></p>
+          <button id="copy-wizard-link" type="button">Copy wizard link</button>
+          <a id="wizard-allocation-link" href="#allocation">See $WIZ allocation ↓</a>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <div class="private-envelope">
+          <span class="mini-envelope" aria-hidden="true"></span>
+          <p><strong>Private envelope</strong><span>Sealed for the holder</span></p>
+        </div>
+      </div>
+      <section class="wizard-trait-panel" aria-labelledby="wizard-trait-title">
+        <h3 id="wizard-trait-title">Public traits</h3>
+        <p class="trait-note">Rarest first · Collection frequency among 4,888 wizards</p>
+        <dl id="wizard-traits"></dl>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
