@@ -503,3 +503,9 @@ dialog { font-family:var(--sans);border:1px solid #937144; }
 .liquidity-meta { display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:16px;font-size:14px; }.liquidity-meta p { flex:1;margin:0;min-width:180px;color:var(--muted); }.liquidity-note { color:var(--muted);font-size:14px;max-width:900px;margin-bottom:0; }
 @media(max-width:850px) { .liquidity-flow { grid-template-columns:1fr;text-align:center;gap:18px; }.liquidity-brew { width:180px;margin:auto; }.liquidity-stat { align-items:center; } }
 @media(prefers-reduced-motion:reduce) { .brew-sparks { animation:none; } }
+
+/* Pixel cauldron: all artwork follows a 32-column sprite grid. */
+.liquidity-brew svg { image-rendering:pixelated; }
+.liquidity-brew .brew-sparks { animation:pixel-brew-rise 2.4s steps(3,end) infinite; }
+@keyframes pixel-brew-rise { 0% { transform:translateY(0);opacity:1; } 100% { transform:translateY(-3px);opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .liquidity-brew .brew-sparks { animation:none; } }
