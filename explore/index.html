@@ -17,8 +17,9 @@
         SecretWiz
       </a>
       <nav aria-label="Main">
-        <a href="https://maskedwallet.com/rgb/launchpad/secretwiz" target="_blank" rel="noopener">Collection on MASKED</a>
-        <a href="./" aria-current="page">Explorer</a>
+        <a href="#gallery" data-view="gallery" aria-current="page">Gallery</a>
+        <a href="#my-wizards" data-view="my-wizards">My Wizards</a>
+        <a href="#tokenomics" data-view="tokenomics">Tokenomics</a>
         <button id="masked-header" type="button">Connect MASKED wallet</button>
       </nav>
     </div>
@@ -26,21 +27,35 @@
   </header>
 
   <main class="wrap">
-    <section class="gallery-section" id="holder" aria-labelledby="holder-title">
-      <h2 id="holder-title">My SecretWiz</h2>
+    <section class="gallery-section" id="holder" data-panel="my-wizards" aria-labelledby="holder-title" hidden>
+      <h1 id="holder-title">My <em>Wizards</em></h1>
       <button id="holder-connect" type="button">Connect MASKED wallet</button>
       <p id="holder-info" role="status">Connect to see your wizards, rarity scores and ranks.</p>
       <ul class="wizard-gallery" id="holder-list"></ul>
-      <h3>My $WIZ allocation</h3>
-      <p id="holder-claim" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
-      <p>Claims open later. Your allocation is based on the SecretWiz NFTs currently in your wallet.</p>
+      <div class="allocation holder-allocation-panel"><div>
+      <h2>My $WIZ allocation</h2>
+      <p id="holder-allocation" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
+      <p>Your total is the sum of the allocations for the SecretWiz NFTs currently in your wallet.</p>
+      <a href="#tokenomics">View $WIZ tokenomics</a>
+      </div>
+      <figure class="cauldron-art">
+        <div class="cooking-scene">
+          <span class="cooking-light" aria-hidden="true"></span>
+          <img class="cooking-wizard" src="./art/cauldron-wizard.png" alt="Pixel-art wizard stirring an amber potion in a cauldron" width="1254" height="1254">
+          <img class="cooking-ladle" src="./art/cauldron-wizard.png" alt="" aria-hidden="true" width="1254" height="1254">
+          <span class="cooking-fire" aria-hidden="true"></span>
+          <span class="potion-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button class="cooking-motion" id="cooking-motion" type="button" hidden>Pause animation</button>
+      </figure>
+      </div>
     </section>
-    <section class="gallery-section" id="archive" aria-labelledby="gallery-title">
+    <section class="gallery-section" id="archive" data-panel="gallery" aria-labelledby="gallery-title">
       <div class="gallery-heading">
         <div class="gallery-title">
           <div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div>
           <h1 id="gallery-title">Wizard <em>gallery</em></h1>
-          <a href="#allocation">$WIZ allocation ↓</a>
+          <p>Explore all 4,888 wizards, their traits, rarity scores and rankings.</p>
         </div>
       </div>
       <form class="gallery-filters" id="lookup-form" role="search">
@@ -63,49 +78,20 @@
       </nav>
     </section>
 
-    <section class="allocation" id="allocation" aria-labelledby="allocation-title">
-      <div class="allocation-content">
-        <h2 id="allocation-title">$WIZ allocation</h2>
-        <p><strong>Total supply · 21,000,000 $WIZ</strong></p>
-        <p>Connect MASKED to see your SecretWiz NFTs, rarity ranks, and combined $WIZ allocation.</p>
-        <button id="masked-connect" type="button">Connect MASKED wallet</button>
-        <p id="masked-status" role="status"></p>
-        <p id="claim-status">Claims open later. Claim timing will be announced.</p>
-        <p id="allocation-wizard">Select a wizard in the gallery to see its estimate.</p>
-        <p id="pool-status" role="status"></p>
-        <details id="claim-envelope" class="claim-envelope" hidden>
-          <summary>
-            <span class="mini-envelope" aria-hidden="true"></span>
-            <span><strong>Open allocation envelope</strong><small id="envelope-status">Claims pending</small></span>
-          </summary>
-          <div class="claim-letter">
-            <dl>
-              <div><dt>Wizard</dt><dd id="envelope-wizard"></dd></div>
-              <div><dt>$WIZ amount</dt><dd id="allocation-result" role="status"></dd></div>
-              <div><dt>Claim status</dt><dd>Opens later</dd></div>
-            </dl>
-            <p>This envelope shows the allocation for this wizard. Claiming will become available later.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How rarity and allocations are calculated</summary>
-          <p>Each trait scores 4,888 divided by the number of wizards with that trait. The Explorer adds the ten trait scores and rounds the total to six decimal places. Equal scores share a rank.</p>
-          <p>Each eligible wizard’s allocation weight is twice the collection size minus its rank plus one. The pool is divided in proportion to those weights. Leftover token units go to the largest fractional remainders, with lower wizard numbers breaking ties.</p>
-        </details>
-      </div>
-      <figure class="cauldron-art">
-        <div class="cooking-scene">
-          <span class="cooking-light" aria-hidden="true"></span>
-          <img class="cooking-wizard" src="./art/cauldron-wizard.png" alt="Pixel-art wizard stirring an amber potion in a cauldron" width="1254" height="1254">
-          <img class="cooking-ladle" src="./art/cauldron-wizard.png" alt="" aria-hidden="true" width="1254" height="1254">
-          <span class="cooking-fire" aria-hidden="true"></span>
-          <span class="potion-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </div>
-        <button class="cooking-motion" id="cooking-motion" type="button" hidden>Pause animation</button>
-      </figure>
+    <section class="gallery-section tokenomics" id="tokenomics" data-panel="tokenomics" aria-labelledby="tokenomics-title" hidden>
+      <h1 id="tokenomics-title">$WIZ <em>tokenomics</em></h1>
+      <p class="token-supply">Total supply <strong>21,000,000 $WIZ</strong></p>
+      <div class="token-distribution" role="img" aria-label="80 percent holders, 10 percent team, 10 percent marketing"><span></span><span></span><span></span></div>
+      <dl class="token-breakdown">
+        <div><dt>Holders <strong>80%</strong></dt><dd>16,800,000 $WIZ</dd><p>Allocated across the 4,888 wizards according to rarity rank.</p></div>
+        <div><dt>Team <strong>10%</strong></dt><dd>2,100,000 $WIZ</dd></div>
+        <div><dt>Marketing <strong>10%</strong></dt><dd>2,100,000 $WIZ</dd></div>
+      </dl>
+      <div class="royalty-note"><h2>Liquidity pool</h2><p>The liquidity pool will be funded by the collection’s <strong>5% secondary-sale royalties</strong>.</p></div>
+      <details><summary>How holder allocations are calculated</summary><p>The 16,800,000 $WIZ holder pool is distributed by rarity rank. Each wizard’s weight is twice the collection size minus its rank plus one. Tokens are divided in proportion to these weights. Remaining whole tokens go to the largest fractional remainders, with lower wizard numbers breaking ties.</p></details>
     </section>
   </main>
-  <footer class="wrap">SecretWiz · Bitcoin RGB</footer>
+  <footer class="wrap">SecretWiz · Bitcoin RGB · <a href="https://maskedwallet.com/rgb/launchpad/secretwiz" target="_blank" rel="noopener">Collection on MASKED</a></footer>
   <dialog id="wizard" aria-labelledby="wizard-name">
     <form method="dialog" class="dialog-actions"><button type="submit" autofocus>Close ×</button></form>
     <div class="wizard-profile">
@@ -119,7 +105,7 @@
           <h2 id="wizard-name" tabindex="-1"></h2>
           <p id="wizard-contract" class="contract"></p>
           <button id="copy-wizard-link" type="button">Copy wizard link</button>
-          <a id="wizard-allocation-link" href="#allocation">See $WIZ allocation ↓</a>
+          <p id="wizard-allocation" class="profile-allocation" hidden></p>
           <p id="copy-status" role="status"></p>
         </div>
         <div class="private-envelope">

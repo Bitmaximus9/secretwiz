@@ -340,3 +340,22 @@ footer { padding-bottom: 24px; font: .78rem var(--mono); }
 
 .wallet-allocation { font-size: clamp(1.7rem, 5vw, 3rem); color: var(--gold); margin-block: 12px; overflow-wrap: anywhere; }
 .card-allocation { display: block; color: #713044; margin-top: 8px; font-weight: bold; }
+
+[data-panel][hidden], .profile-allocation[hidden] { display: none; }
+[data-panel] h1 { margin-top: 0; }
+.holder-allocation-panel { margin-top: 24px; padding: 22px; }
+.profile-allocation { color: #713044; font-weight: bold; }
+.token-supply strong { display: block; color: var(--gold); font-size: clamp(1.7rem, 5vw, 2.8rem); margin-block: 10px 24px; }
+.token-distribution { display: grid; grid-template-columns: 8fr 1fr 1fr; gap: 4px; height: 24px; margin-block: 24px; }
+.token-distribution span { background: #d7ae5e; }
+.token-distribution span:nth-child(2) { background: #688f7b; }
+.token-distribution span:nth-child(3) { background: #ae789c; }
+.token-breakdown { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.token-breakdown > div { border: 3px double var(--line); padding: 20px; }
+.token-breakdown dt { font-size: 1.15rem; }
+.token-breakdown dt strong { display: block; color: var(--gold); font-size: 2rem; margin-block: 12px; }
+.token-breakdown dd { margin: 0; font-weight: bold; }
+.token-breakdown p { color: var(--muted); font-size: .95rem; }
+.royalty-note { margin-block: 28px; padding: 22px; border: 3px double var(--line); }
+.royalty-note h2 { font-size: 1.5rem; margin-top: 0; }
+@media (max-width: 700px) { .token-breakdown { grid-template-columns: 1fr; } }
