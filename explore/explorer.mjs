@@ -241,13 +241,6 @@ async function initialize() {
 
 }
 
-const cookingMotion = byId('cooking-motion');
-cookingMotion.hidden = false;
-cookingMotion.addEventListener('click', () => {
-  const paused = cookingMotion.closest('figure').toggleAttribute('data-paused');
-  cookingMotion.textContent = paused ? 'Play animation' : 'Pause animation';
-});
-
 const archiveReady = initialize().catch(error => {
   console.error(error);
   searchStatus.textContent = 'The collection could not be loaded. Reload the page to try again.';

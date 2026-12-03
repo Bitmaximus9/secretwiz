@@ -509,3 +509,12 @@ dialog { font-family:var(--sans);border:1px solid #937144; }
 .liquidity-brew .brew-sparks { animation:pixel-brew-rise 2.4s steps(3,end) infinite; }
 @keyframes pixel-brew-rise { 0% { transform:translateY(0);opacity:1; } 100% { transform:translateY(-3px);opacity:0; } }
 @media(prefers-reduced-motion:reduce) { .liquidity-brew .brew-sparks { animation:none; } }
+
+/* An opaque cutout grounded in the alchemist's study. */
+.alchemy-room{padding-bottom:26px;min-height:360px}
+.alchemy-room .cauldron-art{width:260px;max-width:90%;margin:0 auto;align-self:end;position:relative}
+.alchemy-room .cooking-scene{mix-blend-mode:normal;overflow:visible;isolation:isolate}
+.alchemy-room .cooking-scene img{mix-blend-mode:normal;filter:drop-shadow(3px 6px 3px #100b13aa)}
+.alchemy-room .cooking-scene::before{inset:91% 9% -1%;background:radial-gradient(ellipse,#08050be6 10%,#140b1599 40%,transparent 72%);z-index:-1}
+.alchemy-room .cooking-light{z-index:-1;background:radial-gradient(ellipse at 56% 94%,#f69a4338,transparent 58%)}
+@media(max-width:700px){.alchemy-room{padding-bottom:22px}.alchemy-room .cauldron-art{width:220px;margin:12px auto 0}}
