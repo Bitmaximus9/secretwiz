@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111811">
+  <meta name="theme-color" content="#170c12">
   <meta name="description" content="Look up a SecretWiz wizard, inspect its exact trait rarities, and preview its $WIZ allocation.">
   <title>SecretWiz Grimoire</title>
   <link rel="stylesheet" href="./explorer.css">
@@ -28,16 +28,22 @@
 
   <main class="wrap">
     <section class="gallery-section" id="holder" data-panel="my-wizards" aria-labelledby="holder-title" hidden>
-      <h1 id="holder-title">My <em>Wizards</em></h1>
+      <div class="chamber-heading"><div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div><h1 id="holder-title">My <em>Wizards</em></h1><p>Your collection. Your rarity. Your magic.</p></div>
       <button id="holder-connect" type="button">Connect MASKED wallet</button>
       <p id="holder-info" role="status">Connect to see your wizards, rarity scores and ranks.</p>
-      <ul class="wizard-gallery" id="holder-list"></ul>
-      <div class="allocation holder-allocation-panel"><div>
-      <h2>My $WIZ allocation</h2>
-      <p id="holder-allocation" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
-      <p>Your total is the sum of the allocations for the SecretWiz NFTs currently in your wallet.</p>
-      <a href="#tokenomics">View $WIZ tokenomics</a>
-      </div>
+      <div class="chamber-layout"><ul class="wizard-gallery" id="holder-list"></ul>
+      <aside class="allocation-envelope" aria-label="Your WIZ allocation">
+        <div class="allocation-letter">
+          <span class="letter-star" aria-hidden="true">✧</span>
+          <h2>Your WIZ allocation</h2>
+          <p id="holder-allocation" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
+          <p>Your total follows the SecretWiz NFTs in your wallet.</p>
+          <a href="#tokenomics">View tokenomics</a>
+        </div>
+        <div class="envelope-fold" aria-hidden="true"></div>
+        <div class="wax-seal" aria-hidden="true"><span class="brand-mark"><img src="./art/logo.jpg" alt=""></span></div>
+      </aside></div>
+      <div class="alchemy-room"><div class="alchemy-copy"><span class="eyebrow">THE ALCHEMIST’S STUDY</span><h2>A little magic<br>is brewing.</h2><p>Allocation follows the rarity of your wizards.</p><div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div></div>
       <figure class="cauldron-art">
         <div class="cooking-scene">
           <span class="cooking-light" aria-hidden="true"></span>
