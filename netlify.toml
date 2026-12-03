@@ -1,3 +1,7 @@
+[build]
+  command = "mkdir -p grimoire && cp -R explore/. grimoire/"
+  publish = "."
+
 [functions]
   node_bundler = "esbuild"
 
@@ -29,12 +33,3 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/grimoire"
-  to = "/grimoire/"
-  status = 301
-
-[[redirects]]
-  from = "/grimoire/*"
-  to = "/explore/:splat"
-  status = 200
