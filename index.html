@@ -1,2 +1,171 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SecretWiz · Wizard Gallery</title><meta name="description" content="Explore SecretWiz wizards, traits, rarity scores and rankings."><link rel="icon" type="image/jpeg" href="/grimoire/art/logo.jpg"><meta http-equiv="refresh" content="0;url=/grimoire/"><link rel="canonical" href="https://secretwiz.xyz/grimoire/"></head><body style="background:#120b10;color:#f2dfb6;font-family:Georgia,serif;text-align:center;padding:80px 20px"><h1>SecretWiz Grimoire</h1><p><a style="color:#d8b46b" href="/grimoire/">Enter the Wizard Gallery →</a></p></body></html>
+<html lang="en">
+<head>
+<base href="/grimoire/">
+<link rel="icon" type="image/jpeg" href="/explore/art/logo.jpg">
+<link rel="apple-touch-icon" href="/explore/art/logo.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170c12">
+  <meta name="description" content="Look up a SecretWiz wizard, inspect its exact trait rarities, and preview its $WIZ allocation.">
+  <title>SecretWiz Grimoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./explorer.css">
+  <script type="module" src="./explorer.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SecretWiz home">
+        <span class="brand-mark"><img src="./art/logo.jpg" alt=""></span>
+        SecretWiz Grimoire
+      </a>
+      <nav aria-label="Main">
+        <a href="/grimoire/" data-view="gallery" aria-current="page">Gallery</a>
+        <a href="/grimoire/my-wizards/" data-view="my-wizards">My Wizards</a>
+        <a href="/grimoire/tokenomics/" data-view="tokenomics">Tokenomics</a>
+        <button id="masked-header" type="button">Connect MASKED wallet</button>
+      </nav>
+    </div>
+    <nav class="wrap community-links" aria-label="SecretWiz community">
+      <a href="https://x.com/secretwiz_rgb" target="_blank" rel="noopener noreferrer">X ↗</a>
+      <a href="https://t.me/+hgeFL9BtXq1lZTFh" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a href="https://maskedwallet.com/rgb/marketplace" target="_blank" rel="noopener noreferrer">Marketplace ↗</a>
+    </nav>
+    <p class="wrap" id="header-wallet-status" role="status" hidden></p>
+  </header>
+
+  <main class="wrap">
+    <section class="gallery-section" id="holder" data-panel="my-wizards" aria-labelledby="holder-title" hidden>
+      <div class="chamber-heading"><div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div><h1 id="holder-title">My <em>Wizards</em></h1><p>Your collection. Your rarity. Your magic.</p></div>
+      <button id="holder-connect" type="button">Connect MASKED wallet</button>
+      <p id="holder-info" role="status">Connect to see your wizards, rarity scores and ranks.</p>
+      <div class="chamber-layout"><div class="holder-portraits"><ul class="wizard-gallery" id="holder-list"></ul>
+        <div class="chamber-guardian" aria-label="Decorative SecretWiz wizard">
+          <div class="guardian-portrait">
+          <img src="https://rgb.maskedwallet.com/api/nft/secretwiz/4654" alt="A SecretWiz guardian with a lotus crown" width="1024" height="1024"></div>
+          <p>Your wizards await</p><span>A little magic awaits your collection.</span>
+        </div></div>
+      <aside class="allocation-envelope" aria-label="Your WIZ allocation">
+        <div class="allocation-letter">
+          <span class="letter-star" aria-hidden="true">✧</span>
+          <h2>Your WIZ allocation</h2>
+          <p id="holder-allocation" class="wallet-allocation" role="status">Connect your wallet to see your allocation.</p>
+          <p class="allocation-coming">Allocation will be active very soon.</p>
+          <p>Your total follows the SecretWiz NFTs in your wallet.</p>
+          <a href="/grimoire/tokenomics/">View tokenomics</a>
+        </div>
+        <div class="envelope-fold" aria-hidden="true"></div>
+        <div class="wax-seal" aria-hidden="true"><span class="brand-mark"><img src="./art/logo.jpg" alt=""></span></div>
+      </aside></div>
+      <div class="alchemy-room"><div class="alchemy-copy"><span class="eyebrow">THE ALCHEMIST’S STUDY</span><h2>A little magic<br>is brewing.</h2><p>Allocation follows the rarity of your wizards.</p><div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <figure class="cauldron-art">
+        <div class="cooking-scene">
+          <span class="cooking-light" aria-hidden="true"></span>
+          <img class="cooking-wizard" src="./art/cauldron-wizard.png" alt="Pixel-art wizard stirring an amber potion in a cauldron" width="1254" height="1254">
+          <img class="cooking-ladle" src="./art/cauldron-wizard.png" alt="" aria-hidden="true" width="1254" height="1254">
+          <span class="cooking-fire" aria-hidden="true"></span>
+          <span class="potion-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <button class="cooking-motion" id="cooking-motion" type="button" hidden>Pause animation</button>
+      </figure>
+      </div>
+    </section>
+    <section class="gallery-section" id="archive" data-panel="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <div class="gallery-title">
+          <div class="rgb-ornament" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h1 id="gallery-title">Wizard <em>gallery</em></h1>
+          <p>Explore all 4,888 wizards, their traits, rarity scores and rankings. Click or tap any wizard to open its full trait and rarity details.</p>
+        </div>
+      </div>
+      <form class="gallery-filters" id="lookup-form" role="search">
+        <label for="search">Find a wizard
+          <input id="search" type="search" placeholder="Wizard #, name or contract ID" autocomplete="off" spellcheck="false" maxlength="160" disabled>
+        </label>
+        <label for="category">Trait category
+          <select id="category" disabled><option value="">All categories</option></select>
+        </label>
+        <label for="trait">Trait value
+          <select id="trait" disabled><option value="">All values</option></select>
+        </label>
+      </form>
+      <p class="search-status" id="search-status" role="status">Reading the archive…</p>
+      <ul class="wizard-gallery" id="gallery" aria-label="Wizards ranked by rarity" hidden></ul>
+      <nav class="pagination" id="pagination" aria-label="Gallery pages" hidden>
+        <button id="previous" type="button">← Previous</button>
+        <span id="page-number"></span>
+        <button id="next" type="button">Next →</button>
+      </nav>
+    </section>
+
+    <section class="gallery-section tokenomics" id="tokenomics" data-panel="tokenomics" aria-labelledby="tokenomics-title" hidden>
+      <h1 id="tokenomics-title">$WIZ <em>tokenomics</em></h1>
+      <p class="allocation-coming">Allocation will be active very soon.</p>
+      <p class="token-supply">Total supply <strong>21,000,000 $WIZ</strong></p>
+      <div class="token-distribution" role="img" aria-label="90 percent holders, 10 percent team and marketing"><span></span><span></span></div>
+      <dl class="token-breakdown">
+        <div><dt>Holders <strong>90%</strong></dt><dd>18,900,000 $WIZ</dd><p>Allocated across the 4,888 wizards according to rarity rank.</p></div>
+        <div><dt>Team &amp; Marketing <strong>10%</strong></dt><dd>2,100,000 $WIZ</dd></div>
+      </dl>
+      <section class="liquidity-lab" aria-labelledby="liquidity-title">
+        <div class="liquidity-intro"><span class="eyebrow">THE COLLECTION GIVES BACK</span><h2 id="liquidity-title">The Liquidity Cauldron</h2><p>Every secondary sale adds a little magic. The collection’s 5% royalties are designated for liquidity funding.</p></div>
+        <div class="liquidity-flow">
+          <div class="liquidity-stat"><span>Trading volume on MASKED</span><strong id="market-volume">—</strong><small id="market-sales">Fetching recorded sales…</small></div>
+          <div class="liquidity-brew" aria-hidden="true"><span class="brew-rate">5% royalties</span>
+            <svg viewBox="0 0 32 28" fill="none" shape-rendering="crispEdges">
+              <g fill="#aa8250"><path d="M5 11H2V12H1V17H2V19H5V17H3V13H5Z"/><path d="M27 11H30V12H31V17H30V19H27V17H29V13H27Z"/></g>
+              <path d="M5 10H27V14H28V20H27V23H25V25H7V23H5V20H4V14H5Z" fill="#382333"/>
+              <path d="M5 12H7V20H8V23H11V25H7V23H5V20H4V14H5Z" fill="#65404e"/>
+              <path d="M25 12H27V14H28V20H27V23H25V25H21V23H24V20H25Z" fill="#211622"/>
+              <path d="M7 25H11V27H6V26H7ZM21 25H25V26H26V27H21Z" fill="#927356"/>
+              <path d="M6 9H26V10H28V13H26V14H6V13H4V10H6Z" fill="#b88a54"/>
+              <path d="M7 10H25V11H26V12H24V13H8V12H6V11H7Z" fill="#d5b66b"/>
+              <path d="M7 10H13V11H10V12H7Z" fill="#65d9ce"/><path d="M21 10H25V11H26V12H22V11H21Z" fill="#b867a5"/>
+              <path d="M11 11H15V10H20V11H22V12H17V11H15V12H11Z" fill="#f3df94"/>
+              <path d="M15 17H17V18H18V20H17V21H15V20H14V18H15ZM15 18V20H17V18Z" fill="#d7b465" fill-rule="evenodd"/>
+              <path d="M12 27V25H13V24H14V26H15V23H17V25H18V24H19V27Z" fill="#d67b48"/><path d="M14 27V26H15V25H17V27Z" fill="#f2cb68"/>
+              <g class="brew-sparks"><path d="M9 5H11V7H9Z" fill="#62d9dc"/><path d="M21 2H23V4H21Z" fill="#bb5c9d"/><path d="M16 7H17V8H16Z" fill="#f3df94"/></g>
+            </svg>
+          </div>
+          <div class="liquidity-stat royalty-result"><span>Estimated royalties for liquidity</span><strong id="market-royalties">—</strong><small>Trading volume × 5%</small></div>
+        </div>
+        <div class="liquidity-meta"><p id="market-status" role="status">Reading the marketplace…</p><button id="market-refresh" type="button">Refresh data</button><a href="https://maskedwallet.com/rgb/marketplace" target="_blank" rel="noopener noreferrer">Source: MASKED ↗</a></div>
+        <p class="liquidity-note">Estimate only—not a verified pool balance or deposited liquidity. Actual receipts may differ due to per-sale rounding. Covers sales recorded by MASKED; no wallet connection needed.</p>
+      </section>
+      <details><summary>How holder allocations are calculated</summary><p>The 18,900,000 $WIZ holder pool is distributed by rarity rank. Each wizard’s weight is twice the collection size minus its rank plus one. Tokens are divided in proportion to these weights. Remaining whole tokens go to the largest fractional remainders, with lower wizard numbers breaking ties.</p></details>
+    </section>
+  </main>
+  <footer class="wrap">SecretWiz · Bitcoin RGB · <a href="https://maskedwallet.com/rgb/launchpad/secretwiz" target="_blank" rel="noopener">Collection on MASKED</a></footer>
+  <dialog id="wizard" aria-labelledby="wizard-name">
+    <form method="dialog" class="dialog-actions"><button type="submit" autofocus>Close ×</button></form>
+    <div class="wizard-profile">
+      <div class="wizard-portrait">
+        <div class="portrait-frame"><img id="wizard-image" alt="" width="1024" height="1024"></div>
+        <div class="wizard-heading">
+          <div class="portrait-insignia">
+            <p class="rank-seal" id="wizard-rank"></p>
+            <div class="score-charm"><strong id="wizard-score"></strong><span>Rarity points</span></div>
+          </div>
+          <h2 id="wizard-name" tabindex="-1"></h2>
+          <p id="wizard-contract" class="contract"></p>
+          <button id="copy-wizard-link" type="button">Copy wizard link</button>
+          <p id="wizard-allocation" class="profile-allocation" hidden></p>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <div class="private-envelope">
+          <span class="mini-envelope" aria-hidden="true"></span>
+          <p><strong>Private envelope</strong><span>Sealed for the holder</span></p>
+        </div>
+      </div>
+      <section class="wizard-trait-panel" aria-labelledby="wizard-trait-title">
+        <h3 id="wizard-trait-title">Public traits</h3>
+        <p class="trait-note">Rarest first · Collection frequency among 4,888 wizards</p>
+        <dl id="wizard-traits"></dl>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

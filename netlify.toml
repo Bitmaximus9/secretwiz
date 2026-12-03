@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p grimoire && cp -R explore/. grimoire/ && mkdir -p grimoire/my-wizards grimoire/tokenomics && cp explore/index.html grimoire/my-wizards/index.html && cp explore/index.html grimoire/tokenomics/index.html"
+  command = "cp explore/index.html index.html && mkdir -p grimoire && cp -R explore/. grimoire/ && mkdir -p grimoire/my-wizards grimoire/tokenomics && cp explore/index.html grimoire/my-wizards/index.html && cp explore/index.html grimoire/tokenomics/index.html"
   publish = "."
 
 [functions]
