@@ -446,3 +446,11 @@ dialog::backdrop { background:#110810e8; }.portrait-frame { background:#180e16; 
 .allocation-letter .allocation-coming { color:#7b334b; font-size:1rem; }
 .token-breakdown { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:700px) { .guardian-portrait { width:250px;max-width:100%; } .token-breakdown { grid-template-columns:1fr; } }
+
+.community-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:22px; padding-block:8px; font-size:.85rem; }
+.community-links a { color:var(--gold); text-decoration:none; }
+.community-links a:hover { text-decoration:underline; }
+.card-open { display:block; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--gold); font-size:.85rem; }
+.wizard-card { cursor:pointer; transition:transform .18s,border-color .18s; }
+.wizard-card:hover,.wizard-card:focus-visible { transform:translateY(-3px); border-color:var(--gold); outline:2px solid var(--gold); outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .wizard-card { transition:none; }.wizard-card:hover,.wizard-card:focus-visible { transform:none; } }

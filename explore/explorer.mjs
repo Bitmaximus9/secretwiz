@@ -148,6 +148,7 @@ function renderGallery() {
     rarity.dataset.category = featured.category;
     append(rarity, 'span', featured.value);
     append(rarity, 'strong', percent.format(featured.count / COLLECTION_SIZE));
+    append(inscription, 'span', 'View traits & ranking →', 'card-open');
     card.addEventListener('click', () => showWizard(wizard));
   }
 }
@@ -369,6 +370,5 @@ function restoreWallet() {
   if (!headerWallet.disabled) void syncWallet(false);
 }
 byId('holder-connect').onclick = () => holderAddress ? loadHoldings(holderAddress) : syncWallet(true);
-window.addEventListener('focus', restoreWallet);
-window.addEventListener('load', restoreWallet);
-restoreWallet();
+// Wallet access starts only with an explicit Connect click.
+window.addEventListener('focus', () => { if (holderAddress) restoreWallet(); });
