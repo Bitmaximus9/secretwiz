@@ -422,3 +422,19 @@ dialog::backdrop { background:#110810e8; }.portrait-frame { background:#180e16; 
 @media (max-width:900px) { .chamber-layout { gap:24px; }.allocation-envelope { padding-inline:15px; }.allocation-letter { padding-inline:14px; } }
 @media (max-width:700px) { .chamber-layout { grid-template-columns:1fr; } .allocation-envelope { width:min(440px,100%);margin:10px auto 0; }.alchemy-room { grid-template-columns:1fr;padding:28px 20px 0;background-position:65% center; }.alchemy-copy { padding:0; }.alchemy-room .cauldron-art { width:280px;max-width:100%;margin-left:auto; }.gallery-heading { padding:24px 16px; }.chamber-heading h1 { font-size:2.7rem; } .site-header nav { gap:14px; }.brand { padding-block:12px; } }
 @media (prefers-reduced-motion:reduce) { .wizard-card:hover { transform:none; } }
+
+/* Integrate the alchemist with the room and give the empty chamber a guardian. */
+.alchemy-room .cooking-scene { mix-blend-mode:screen; }
+.alchemy-room .cauldron-art { max-width:280px; align-self:end; margin-bottom:8px; }
+.alchemy-room { min-height:340px; }
+.holder-portraits { min-width:0; align-self:center; }
+.chamber-guardian { display:none; position:relative; isolation:isolate; mix-blend-mode:screen; text-align:center; padding:24px 12px; }
+.holder-portraits:has(#holder-list:empty) .chamber-guardian { display:block; }
+#holder-list:empty { display:none; }
+.chamber-guardian img { display:block; width:min(340px,90%); height:auto; margin:0 auto; image-rendering:pixelated; mix-blend-mode:screen; }
+.guardian-halo { position:absolute; inset:12% 10% 27%; z-index:-1; border:3px double #b58b4d70; border-radius:50% 50% 8px 8px; background:radial-gradient(ellipse,#ad685522,transparent 70%); }
+.chamber-guardian p { margin:16px 0 6px; color:var(--gold); font-size:1.55rem; font-style:italic; }
+.chamber-guardian span { color:var(--muted); font-size:.9rem; }
+.chamber-layout:has(#holder-list:empty) .wallet-allocation { font-size:clamp(1.35rem,2.1vw,1.9rem); line-height:1.4; }
+.chamber-layout { align-items:center; }
+@media (max-width:700px) { .alchemy-room .cauldron-art { width:240px; max-width:85%; } .chamber-guardian img { width:220px; } .chamber-guardian { padding-top:0; } }
