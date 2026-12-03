@@ -454,3 +454,43 @@ dialog::backdrop { background:#110810e8; }.portrait-frame { background:#180e16; 
 .wizard-card { cursor:pointer; transition:transform .18s,border-color .18s; }
 .wizard-card:hover,.wizard-card:focus-visible { transform:translateY(-3px); border-color:var(--gold); outline:2px solid var(--gold); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .wizard-card { transition:none; }.wizard-card:hover,.wizard-card:focus-visible { transform:none; } }
+
+/* Readable digital grimoire: ornament belongs to the art, not every label. */
+:root { --ink:#f4efe6; --muted:#c9c1c5; --line:#624b52; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif; font-family:var(--sans); font-size:16px; }
+body { background:radial-gradient(ellipse at 70% 0,#42162335,transparent 65%),#120b10; }
+.wrap { width:min(1360px,calc(100% - 48px)); }
+.site-header { border-bottom:1px solid var(--line); }
+nav,nav a,.community-links a { font-family:var(--sans); font-size:16px; letter-spacing:0; text-transform:none; }
+nav a { color:var(--muted); }
+.brand { font-family:var(--serif);font-size:28px; }
+button,input,select,#masked-header { font-family:var(--sans);font-size:16px; }
+#masked-header { border:1px solid var(--line); }
+.gallery-section { background:#1b1017; border:0; box-shadow:none; padding:24px; }
+.gallery-section::before,.gallery-section::after { display:none; }
+.gallery-heading { min-height:170px; padding:24px 28px; border:0; }
+.gallery-heading h1 { font-size:clamp(44px,5vw,68px);color:var(--ink); }
+h1 em { color:var(--ink); }
+.gallery-heading p { max-width:760px; font-size:16px;line-height:1.55;color:var(--muted);margin-bottom:0; }
+label { font:600 16px/1.5 var(--sans);color:var(--ink); }
+.search-status,#holder-info,.pagination span,footer { font:14px/1.5 var(--sans); color:var(--muted); }
+#gallery { grid-template-columns:repeat(4,minmax(0,1fr));gap:24px; }
+.wizard-card { padding:0;border:1px solid var(--line);box-shadow:none;background:#21151d; }
+.card-portrait::before,.wizard-card::after { display:none; }
+.card-inscription { border:0;background:#21151d;text-align:left;padding:18px;gap:10px; }
+.card-inscription > strong { font:600 27px/1.15 var(--serif);color:var(--ink); }
+.card-score { font:14px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums; }
+.card-rarity { border:0;padding:0;font:16px/1.5 var(--sans);color:var(--muted); }
+.card-rarity strong { font:600 14px/1.5 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums; }
+.gallery-rank { border:1px solid #a68a51;border-radius:4px;padding:6px 10px;font:600 14px/1.2 var(--mono);color:var(--gold); }
+.card-open { border:0;padding-top:4px;margin-top:4px;font:600 16px/1.5 var(--sans); }
+.wizard-card:hover .card-inscription,.wizard-card:focus-visible .card-inscription { box-shadow:none; }
+dialog { font-family:var(--sans);border:1px solid #937144; }
+.portrait-frame { border:1px solid #937144; }.portrait-frame::before { display:none; }
+.trait-card { border:1px solid #ad9474;padding:12px; }
+.trait-card dt strong { font:600 18px/1.3 var(--sans); }
+.trait-category { font:600 13px/1.4 var(--sans); }
+.trait-frequency strong { font-size:16px; }.trait-frequency small,.trait-points,.contract,.score-charm { font-size:14px; }
+.wizard-trait-panel h3 { font-family:var(--serif);font-size:32px; }
+@media(max-width:1050px) { #gallery { grid-template-columns:repeat(3,minmax(0,1fr));gap:18px; } }
+@media(max-width:700px) { .wrap { width:calc(100% - 24px); }.gallery-section { padding:12px; }.gallery-heading { padding:22px 16px; }#gallery { grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }.card-inscription { padding:12px; }.card-inscription > strong { font-size:23px; }.community-links { justify-content:flex-start; } }
+@media(max-width:420px) { #gallery { grid-template-columns:1fr; }.card-inscription > strong { font-size:28px; } }
