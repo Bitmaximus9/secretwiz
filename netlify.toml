@@ -33,3 +33,13 @@
   status = 301
   force = true
 
+
+[[redirects]]
+  from = "/journey/"
+  to = "/roadmap.html"
+  status = 200
+
+[[redirects]]
+  from = "/journey"
+  to = "/journey/"
+  status = 301
