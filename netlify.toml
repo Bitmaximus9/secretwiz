@@ -15,3 +15,26 @@
   from = "/auth/x/account"
   to = "/.netlify/functions/x-account"
   status = 200
+
+# Public Grimoire URL; preserve existing Explorer links.
+[[redirects]]
+  from = "/explore"
+  to = "/grimoire/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/explore/*"
+  to = "/grimoire/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/grimoire"
+  to = "/grimoire/"
+  status = 301
+
+[[redirects]]
+  from = "/grimoire/*"
+  to = "/explore/:splat"
+  status = 200
