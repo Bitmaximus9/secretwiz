@@ -346,7 +346,7 @@ footer { padding-bottom: 24px; font: .78rem var(--mono); }
 .holder-allocation-panel { margin-top: 24px; padding: 22px; }
 .profile-allocation { color: #713044; font-weight: bold; }
 .token-supply strong { display: block; color: var(--gold); font-size: clamp(1.7rem, 5vw, 2.8rem); margin-block: 10px 24px; }
-.token-distribution { display: grid; grid-template-columns: 8fr 1fr 1fr; gap: 4px; height: 24px; margin-block: 24px; }
+.token-distribution { display: grid; grid-template-columns: 9fr 1fr; gap: 4px; height: 24px; margin-block: 24px; }
 .token-distribution span { background: #d7ae5e; }
 .token-distribution span:nth-child(2) { background: #688f7b; }
 .token-distribution span:nth-child(3) { background: #ae789c; }
@@ -438,3 +438,11 @@ dialog::backdrop { background:#110810e8; }.portrait-frame { background:#180e16; 
 .chamber-layout:has(#holder-list:empty) .wallet-allocation { font-size:clamp(1.35rem,2.1vw,1.9rem); line-height:1.4; }
 .chamber-layout { align-items:center; }
 @media (max-width:700px) { .alchemy-room .cauldron-art { width:240px; max-width:85%; } .chamber-guardian img { width:220px; } .chamber-guardian { padding-top:0; } }
+
+/* Keep the decorative frame attached to the portrait, never across its body. */
+.guardian-portrait { width:min(360px,100%); margin:0 auto; padding:24px 12px 0; border:3px double #b58b4d70; border-radius:50% 50% 8px 8px; overflow:hidden; background:radial-gradient(ellipse,#ad685522,transparent 70%); }
+.chamber-guardian .guardian-portrait img { width:100%; margin:0; }
+.allocation-coming { font-weight:600; color:var(--gold); }
+.allocation-letter .allocation-coming { color:#7b334b; font-size:1rem; }
+.token-breakdown { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:700px) { .guardian-portrait { width:250px;max-width:100%; } .token-breakdown { grid-template-columns:1fr; } }

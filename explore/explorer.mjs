@@ -182,7 +182,7 @@ async function initialize() {
   }
   for (const label of [...traitsByCategory.keys()].sort()) category.add(new Option(label, label));
   search.disabled = category.disabled = false;
-  allocationPlan = { snapshot: 'Holder rank allocation', pool: '16800000', decimals: 0, symbol: '$WIZ', eligibleIds: collection.map(wizard => wizard.id) };
+  allocationPlan = { snapshot: 'Holder rank allocation', pool: '18900000', decimals: 0, symbol: '$WIZ', eligibleIds: collection.map(wizard => wizard.id) };
   allocations = allocateClaims(collection, allocationPlan);
   renderGallery();
 
