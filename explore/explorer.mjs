@@ -43,7 +43,7 @@ function amountFor(wizard) {
 }
 
 function currentView() {
-  const view = location.hash.slice(1);
+  const view = location.hash.slice(1) || location.pathname.split('/').filter(Boolean).at(-1);
   if (view === 'allocation' || view === 'holder') return 'my-wizards';
   return ['gallery', 'my-wizards', 'tokenomics'].includes(view) ? view : 'gallery';
 }
@@ -58,7 +58,24 @@ function renderView() {
   if (dialog.open) dialog.close();
   document.title = (view === 'my-wizards' ? 'My Wizards' : view === 'tokenomics' ? '$WIZ Tokenomics' : 'Wizard Gallery') + ' · SecretWiz Grimoire';
 }
-window.addEventListener('hashchange', renderView);
+function navigate(view, replace = false) {
+  const path = '/grimoire/' + (view === 'gallery' ? '' : view + '/');
+  history[replace ? 'replaceState' : 'pushState']({}, '', path + location.search);
+  renderView();
+}
+window.addEventListener('popstate', renderView);
+window.addEventListener('hashchange', () => navigate(currentView(), true));
+if (location.hash) navigate(currentView(), true);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin) return;
+  const match = /^\/grimoire\/(my-wizards\/|tokenomics\/)?$/.exec(url.pathname);
+  if (!match) return;
+  event.preventDefault();
+  navigate(match[1] ? match[1].slice(0, -1) : 'gallery');
+});
 renderView();
 
 function wizardURL(wizard) {
@@ -363,7 +380,7 @@ async function syncWallet(prompt) {
   }
 }
 headerWallet.addEventListener('click', () => {
-  location.hash = 'my-wizards';
+  navigate('my-wizards');
   void syncWallet(true);
 });
 function restoreWallet() {
