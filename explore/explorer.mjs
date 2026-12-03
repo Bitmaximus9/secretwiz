@@ -56,7 +56,7 @@ function renderView() {
     else link.removeAttribute('aria-current');
   }
   if (dialog.open) dialog.close();
-  document.title = (view === 'my-wizards' ? 'My Wizards' : view === 'tokenomics' ? '$WIZ Tokenomics' : 'Wizard Gallery') + ' · SecretWiz';
+  document.title = (view === 'my-wizards' ? 'My Wizards' : view === 'tokenomics' ? '$WIZ Tokenomics' : 'Wizard Gallery') + ' · SecretWiz Grimoire';
 }
 window.addEventListener('hashchange', renderView);
 renderView();
@@ -337,7 +337,7 @@ function accountChanged(accounts) {
 async function syncWallet(prompt) {
   const wallet = window.masked;
   if (!wallet?.requestAccounts) {
-    if (prompt) status('Open this Explorer in Chrome with MASKED enabled.');
+    if (prompt) status('Open the Grimoire in Chrome with MASKED enabled.');
     return;
   }
   if (wallet !== subscribedWallet) {
