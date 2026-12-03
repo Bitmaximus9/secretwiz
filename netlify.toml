@@ -35,11 +35,23 @@
 
 
 [[redirects]]
-  from = "/journey/"
+  from = "/magic/"
   to = "/roadmap.html"
   status = 200
 
 [[redirects]]
-  from = "/journey"
-  to = "/journey/"
+  from = "/magic"
+  to = "/magic/"
   status = 301
+
+[[redirects]]
+  from = "/journey"
+  to = "/magic/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/journey/"
+  to = "/magic/"
+  status = 301
+  force = true
