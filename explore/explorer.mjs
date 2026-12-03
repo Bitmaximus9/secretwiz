@@ -389,3 +389,29 @@ function restoreWallet() {
 byId('holder-connect').onclick = () => holderAddress ? loadHoldings(holderAddress) : syncWallet(true);
 // Wallet access starts only with an explicit Connect click.
 window.addEventListener('focus', () => { if (holderAddress) restoreWallet(); });
+
+
+let marketLoading = false;
+async function refreshMarket() {
+  if (marketLoading) return;
+  marketLoading = true;
+  const button = byId('market-refresh');
+  button.disabled = true;
+  byId('market-status').textContent = 'Reading MASKED marketplace…';
+  try {
+    const response = await fetch('/.netlify/functions/market-stats', { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error('Unavailable');
+    const data = await response.json();
+    if (!Number.isSafeInteger(data.volumeSats) || !Number.isSafeInteger(data.estimatedRoyaltySats) || data.royaltyBps !== 500 || !Number.isFinite(Date.parse(data.updatedAt))) throw new Error('Invalid data');
+    byId('market-volume').textContent = number.format(data.volumeSats) + ' sats';
+    byId('market-sales').textContent = number.format(data.sales) + ' recorded secondary sales';
+    byId('market-royalties').textContent = '≈ ' + number.format(data.estimatedRoyaltySats) + ' sats';
+    byId('market-status').textContent = 'Updated ' + new Intl.DateTimeFormat('en-GB', { dateStyle:'medium',timeStyle:'short',timeZone:'UTC' }).format(new Date(data.updatedAt)) + ' UTC';
+  } catch {
+    byId('market-status').textContent = 'Live data unavailable. Any displayed figures are from the previous refresh. Please try again.';
+    if (byId('market-volume').textContent === '—') byId('market-sales').textContent = 'Awaiting marketplace data';
+  } finally { marketLoading = false; button.disabled = false; }
+}
+byId('market-refresh').addEventListener('click', refreshMarket);
+void refreshMarket();
+setInterval(() => { if (!document.hidden && currentView() === 'tokenomics') void refreshMarket(); }, 60000);
