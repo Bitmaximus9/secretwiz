@@ -22,6 +22,7 @@ const sigils = {
 };
 
 let collection;
+let recordSource;
 let selectedWizard;
 let traitsByCategory;
 let page = 0;
@@ -86,6 +87,11 @@ function wizardURL(wizard) {
 
 function showWizard(wizard, owned = false) {
   selectedWizard = wizard;
+  selectRecordTab('traits');
+  byId('record-contract').textContent = wizard.contractId;
+  byId('record-number').textContent = '#' + wizard.id;
+  byId('record-date').textContent = 'Collection mapping checked ' + recordSource.verifiedAt;
+  byId('contract-copy-status').textContent = '';
   const allocation = byId('wizard-allocation');
   allocation.hidden = !owned;
   allocation.textContent = owned ? '$WIZ allocation · ' + amountFor(wizard) : '';
@@ -185,6 +191,7 @@ async function initialize() {
   const response = await fetch('./collection.json');
   if (!response.ok) throw new Error('Could not fetch the wizard collection.');
   const release = await response.json();
+  recordSource = release.source;
   if (release.items?.length !== COLLECTION_SIZE) throw new Error('Rarity requires the complete collection.');
   collection = rankWizards(release.items).map(wizard => ({
     ...wizard,
@@ -408,3 +415,31 @@ async function refreshMarket() {
 byId('market-refresh').addEventListener('click', refreshMarket);
 void refreshMarket();
 setInterval(() => { if (!document.hidden && currentView() === 'tokenomics') void refreshMarket(); }, 60000);
+
+function selectRecordTab(name) {
+  for (const key of ['traits','record']) {
+    const active = name === key;
+    byId(key + '-tab').setAttribute('aria-selected', String(active));
+    byId(key + '-tab').tabIndex = active ? 0 : -1;
+    byId(key + '-panel').hidden = !active;
+  }
+}
+for (const name of ['traits','record']) {
+  byId(name + '-tab').addEventListener('click', () => selectRecordTab(name));
+  byId(name + '-tab').addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 'traits' : event.key === 'End' ? 'record' : name === 'traits' ? 'record' : 'traits';
+    selectRecordTab(next); byId(next + '-tab').focus();
+  });
+}
+byId('copy-contract').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(selectedWizard.contractId); byId('contract-copy-status').textContent = 'Copied'; }
+  catch { byId('contract-copy-status').textContent = 'Select the ID above to copy it.'; }
+});
+byId('download-record').addEventListener('click', () => {
+  const w = selectedWizard;
+  const record = {name:w.name,number:w.id,collection:'SecretWiz',network:'Bitcoin mainnet',contractId:w.contractId,artwork:w.image,publicTraits:Object.fromEntries(w.traits.map(t => [t.category,t.value])),source:recordSource,verification:'MASKED collection-list match only; not independent RGB validation or ownership proof'};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='secretwiz-'+w.id+'-public-record.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});

@@ -161,10 +161,27 @@
           <p><strong>Private envelope</strong><span>Sealed for the holder</span></p>
         </div>
       </div>
-      <section class="wizard-trait-panel" aria-labelledby="wizard-trait-title">
+      <section class="wizard-trait-panel" aria-label="Wizard details">
+        <div class="record-tabs" role="tablist" aria-label="Wizard details">
+          <button id="traits-tab" role="tab" aria-selected="true" aria-controls="traits-panel">✧ Traits &amp; Rarity</button>
+          <button id="record-tab" role="tab" aria-selected="false" aria-controls="record-panel" tabindex="-1">◇ NFT Record</button>
+        </div>
+        <div id="traits-panel" role="tabpanel" aria-labelledby="traits-tab">
         <h3 id="wizard-trait-title">Public traits</h3>
         <p class="trait-note">Rarest first · Collection frequency among 4,888 wizards</p>
         <dl id="wizard-traits"></dl>
+        </div>
+        <div id="record-panel" role="tabpanel" aria-labelledby="record-tab" hidden>
+          <p class="archive-eyebrow">THE RGB ARCHIVE · PUBLIC RECORD</p>
+          <h3>The wizard behind the art</h3>
+          <p class="record-intro">An identity written in RGB. A private story sealed for its holder.</p>
+          <div class="record-verification"><span aria-hidden="true">✦</span><div><strong>Matches MASKED’s verified list</strong><small id="record-date"></small></div></div>
+          <div class="contract-block"><span class="archive-eyebrow">RGB CONTRACT ID</span><code id="record-contract"></code><button id="copy-contract" type="button">Copy contract ID</button><span id="contract-copy-status" role="status"></span></div>
+          <dl class="record-facts"><div><dt>Collection</dt><dd>SecretWiz</dd></div><div><dt>Network</dt><dd>Bitcoin mainnet</dd></div><div><dt>Asset type</dt><dd>RGB UDA NFT</dd></div><div><dt>Wizard number</dt><dd id="record-number"></dd></div></dl>
+          <div class="archive-files"><h4>Archive files &amp; fingerprints</h4><div><span>Public gallery record<small>Identity, artwork reference &amp; public traits</small></span><button id="download-record" type="button">JSON ↓</button></div><div><span>Media &amp; metadata digests</span><em>Not available</em></div><div><span>RGB contract / consignment</span><em>Not published</em></div></div>
+          <div class="record-links"><a href="https://maskedwallet.com/rgb/marketplace/secretwiz" target="_blank" rel="noopener">Collection on MASKED ↗</a><a href="https://rgb.maskedwallet.com/api/nft-verified" target="_blank" rel="noopener">Verification source ↗</a></div>
+          <p class="record-footnote">List match checked against MASKED’s published collection mapping. This is not independent RGB validation or proof of ownership. Private envelope contents are not included.</p>
+        </div>
       </section>
     </div>
   </dialog>
